@@ -1,0 +1,236 @@
+{
+  "id": "rs",
+  "shop": {
+    "name": "Lana Moda",
+    "tagline": "live every evening at 8 PM",
+    "liveChannels": [
+      "instagram",
+      "facebook",
+      "youtube"
+    ],
+    "liveSchedule": "Every evening 8 PM CET",
+    "whatsappNumber": "+381 60 000 0000 (demo number)",
+    "payLinkBase": "pay.lanamoda.rs/"
+  },
+  "currency": "RSD",
+  "locale": "sr-RS",
+  "language": "sr",
+  "tax": {
+    "name": "PDV",
+    "rateBp": 2000,
+    "pricesIncludeTax": true,
+    "source": "Serbia VAT Law (Zakon o PDV) Art. 23 general rate 20%"
+  },
+  "payment": {
+    "methods": [
+      "link",
+      "ips_qr",
+      "bank_transfer"
+    ],
+    "qrName": "IPS QR"
+  },
+  "staff": [
+    {
+      "id": "mila",
+      "name": "Mila",
+      "role": "frontDesk",
+      "roleLabel": "Front desk",
+      "job": "Talks to every customer on WhatsApp, asks the team, and replies.",
+      "goToWhen": "Go to me when a customer is waiting for an answer.",
+      "color": "#e8590c",
+      "initial": "M",
+      "agentKinds": [
+        "concierge"
+      ]
+    },
+    {
+      "id": "stefan",
+      "name": "Stefan",
+      "role": "stock",
+      "roleLabel": "Stock & catalogue",
+      "job": "Knows every piece, colour and size in stock; spots the product in a live screenshot.",
+      "goToWhen": "Go to me when stock, colour or size is wrong.",
+      "color": "#7048e8",
+      "initial": "S",
+      "agentKinds": [
+        "stock"
+      ]
+    },
+    {
+      "id": "jovan",
+      "name": "Jovan",
+      "role": "delivery",
+      "roleLabel": "Delivery",
+      "job": "Checks the city / postal code: courier, days, fee, cash on delivery.",
+      "goToWhen": "Go to me when a parcel is late or an area is not served.",
+      "color": "#1c7ed6",
+      "initial": "J",
+      "agentKinds": [
+        "delivery"
+      ]
+    },
+    {
+      "id": "vesna",
+      "name": "Vesna",
+      "role": "payments",
+      "roleLabel": "Payments",
+      "job": "Checks every payment and payment screenshot and matches transfers to orders.",
+      "goToWhen": "Go to me when money came in and nobody knows whose it is.",
+      "color": "#2f9e44",
+      "initial": "V",
+      "agentKinds": [
+        "screenshot",
+        "matcher"
+      ]
+    },
+    {
+      "id": "dragan",
+      "name": "Dragan",
+      "role": "accounts",
+      "roleLabel": "Accounts",
+      "job": "Keeps the books, PDV and the end-of-day close.",
+      "goToWhen": "Go to me when the day's totals don't add up.",
+      "color": "#495057",
+      "initial": "D",
+      "agentKinds": [
+        "books"
+      ]
+    },
+    {
+      "id": "maja",
+      "name": "Maja",
+      "role": "care",
+      "roleLabel": "Returns & care",
+      "job": "Answers returns, exchanges and quality questions; handles refunds with the owner.",
+      "goToWhen": "Go to me when a customer wants to return or complains.",
+      "color": "#d6336c",
+      "initial": "M",
+      "agentKinds": [
+        "care"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "factCheck",
+      "label": "Fact check",
+      "description": "Blocks any reply with a price or amount that didn't come from the books or catalogue."
+    },
+    {
+      "id": "dispatchGate",
+      "label": "Dispatch check",
+      "description": "Nothing ships unless the full payment is in and no refund is pending."
+    }
+  ],
+  "delivery": {
+    "courier": "Post Express / city courier",
+    "zones": [
+      {
+        "name": "Beograd",
+        "cities": [
+          "Beograd"
+        ],
+        "postalPrefixes": [
+          "11"
+        ],
+        "days": "same day if paid before 14h",
+        "feeMinor": 0,
+        "cod": true
+      },
+      {
+        "name": "Big cities",
+        "cities": [
+          "Novi Sad",
+          "Niš",
+          "Kragujevac",
+          "Subotica"
+        ],
+        "postalPrefixes": [
+          "21",
+          "18",
+          "34",
+          "24"
+        ],
+        "days": "1–2",
+        "feeMinor": 39000,
+        "cod": true
+      },
+      {
+        "name": "Rest of Serbia",
+        "cities": [
+          "Čačak",
+          "Kraljevo",
+          "Užice",
+          "Zrenjanin",
+          "Valjevo",
+          "Šabac",
+          "Pančevo"
+        ],
+        "postalPrefixes": [
+          "32",
+          "36",
+          "31",
+          "23",
+          "14",
+          "15",
+          "26"
+        ],
+        "days": "2–3",
+        "feeMinor": 49000,
+        "cod": true
+      }
+    ],
+    "otherwise": {
+      "days": "3–5",
+      "feeMinor": 49000,
+      "cod": true
+    }
+  },
+  "policies": {
+    "returns": {
+      "days": 14,
+      "text": "Return within 14 days of delivery (Serbian consumer law, distance sales) if unworn and the tag is still on. Money back to the same payment method within 14 days; you pay the return shipping."
+    },
+    "exchange": {
+      "days": 14,
+      "text": "Exchange size or colour within 14 days; the courier picks it up at your address."
+    },
+    "quality": {
+      "text": "Every piece is checked and photographed in daylight before it ships. Colour can look slightly different from the live because of the lights."
+    },
+    "cod": {
+      "available": true,
+      "text": "Cash on delivery (pouzećem) to the courier anywhere in Serbia, +150 RSD courier fee."
+    }
+  },
+  "names": {
+    "first": [
+      "Ana",
+      "Jelena",
+      "Nina",
+      "Sara",
+      "Teodora",
+      "Dragana",
+      "Milica",
+      "Ivana",
+      "Marko",
+      "Ivan",
+      "Petar",
+      "Luka"
+    ],
+    "last": [
+      "Marković",
+      "Nikolić",
+      "Stojanović",
+      "Ilić",
+      "Jovanović",
+      "Petrović",
+      "Đorđević",
+      "Kovačević",
+      "Popović",
+      "Ristić",
+      "Marić",
+      "Lukić"
+    ]
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "id": "in",
+  "shop": {
+    "name": "Meera Sarees",
+    "tagline": "live every evening 8 PM",
+    "liveChannels": [
+      "instagram",
+      "facebook",
+      "youtube"
+    ],
+    "liveSchedule": "Every evening 8 PM IST",
+    "whatsappNumber": "+91 90000 00000 (demo number)",
+    "payLinkBase": "pay.meerasarees.example/"
+  },
+  "currency": "INR",
+  "locale": "en-IN",
+  "language": "en",
+  "tax": {
+    "name": "GST",
+    "rateBp": 500,
+    "slabs": [
+      { "upToMinor": 250000, "rateBp": 500 },
+      { "rateBp": 1800 }
+    ],
+    "pricesIncludeTax": true,
+    "source": "GST 2.0 (Sept 2025): apparel/sarees 5% per piece up to Rs 2,500 before tax (Rs 2,625 incl.), 18% above (per-piece slab); delivery taxed at the principal item's rate"
+  },
+  "payment": {
+    "methods": [
+      "link",
+      "ips_qr",
+      "bank_transfer"
+    ],
+    "qrName": "UPI QR"
+  },
+  "staff": [
+    {
+      "id": "priya",
+      "name": "Priya",
+      "role": "frontDesk",
+      "roleLabel": "Front desk",
+      "job": "Talks to every customer on WhatsApp, asks the team, and replies.",
+      "goToWhen": "Go to me when a customer is waiting for an answer.",
+      "color": "#e8590c",
+      "initial": "P",
+      "agentKinds": [
+        "concierge"
+      ]
+    },
+    {
+      "id": "arjun",
+      "name": "Arjun",
+      "role": "stock",
+      "roleLabel": "Stock & catalogue",
+      "job": "Knows every saree, colour and blouse size in stock; spots the product in a live screenshot.",
+      "goToWhen": "Go to me when stock, colour or size is wrong.",
+      "color": "#7048e8",
+      "initial": "A",
+      "agentKinds": [
+        "stock"
+      ]
+    },
+    {
+      "id": "ravi",
+      "name": "Ravi",
+      "role": "delivery",
+      "roleLabel": "Delivery",
+      "job": "Checks the pincode: courier, days, delivery fee, COD.",
+      "goToWhen": "Go to me when a parcel is late or an area is not served.",
+      "color": "#1c7ed6",
+      "initial": "R",
+      "agentKinds": [
+        "delivery"
+      ]
+    },
+    {
+      "id": "neha",
+      "name": "Neha",
+      "role": "payments",
+      "roleLabel": "Payments",
+      "job": "Checks every payment and payment screenshot and matches transfers to orders.",
+      "goToWhen": "Go to me when money came in and nobody knows whose it is.",
+      "color": "#2f9e44",
+      "initial": "N",
+      "agentKinds": [
+        "screenshot",
+        "matcher"
+      ]
+    },
+    {
+      "id": "suresh",
+      "name": "Suresh",
+      "role": "accounts",
+      "roleLabel": "Accounts",
+      "job": "Keeps the books, GST and the end-of-day close.",
+      "goToWhen": "Go to me when the day's totals don't add up.",
+      "color": "#495057",
+      "initial": "S",
+      "agentKinds": [
+        "books"
+      ]
+    },
+    {
+      "id": "kavya",
+      "name": "Kavya",
+      "role": "care",
+      "roleLabel": "Returns & care",
+      "job": "Answers returns, exchanges and quality questions; handles refunds with the owner.",
+      "goToWhen": "Go to me when a customer wants to return or complains.",
+      "color": "#d6336c",
+      "initial": "K",
+      "agentKinds": [
+        "care"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "factCheck",
+      "label": "Fact check",
+      "description": "Blocks any reply with a price or amount that didn't come from the books or catalogue."
+    },
+    {
+      "id": "dispatchGate",
+      "label": "Dispatch check",
+      "description": "Nothing ships unless the full payment is in and no refund is pending."
+    }
+  ],
+  "delivery": {
+    "courier": "Delhivery / local rider",
+    "zones": [
+      {
+        "name": "Surat (own rider)",
+        "cities": [
+          "Surat"
+        ],
+        "postalPrefixes": [
+          "394",
+          "395"
+        ],
+        "days": "same day if paid before 6 PM",
+        "feeMinor": 0,
+        "cod": true
+      },
+      {
+        "name": "Metro",
+        "cities": [
+          "Mumbai",
+          "Delhi",
+          "Bengaluru",
+          "Hyderabad",
+          "Chennai",
+          "Kolkata",
+          "Pune",
+          "Ahmedabad"
+        ],
+        "postalPrefixes": [
+          "400",
+          "110",
+          "560",
+          "500",
+          "600",
+          "700",
+          "411",
+          "380"
+        ],
+        "days": "2–4",
+        "feeMinor": 9900,
+        "cod": true
+      },
+      {
+        "name": "Rest of India",
+        "cities": [
+          "Jaipur",
+          "Lucknow",
+          "Patna",
+          "Indore",
+          "Kochi",
+          "Bhopal",
+          "Chandigarh",
+          "Guwahati"
+        ],
+        "postalPrefixes": [
+          "302",
+          "226",
+          "800",
+          "452",
+          "682",
+          "462",
+          "160",
+          "781"
+        ],
+        "days": "4–7",
+        "feeMinor": 14900,
+        "cod": false
+      }
+    ],
+    "otherwise": {
+      "days": "5–8",
+      "feeMinor": 14900,
+      "cod": false
+    }
+  },
+  "policies": {
+    "returns": {
+      "days": 7,
+      "text": "Return within 7 days of delivery if unworn, unwashed and the tag is still on (please keep an unboxing video). Refund to the same payment method in 5–7 working days after we receive it. Sale and stitched-blouse items: exchange only."
+    },
+    "exchange": {
+      "days": 7,
+      "text": "Exchange for another colour, saree or size within 7 days, same conditions as returns; free pickup from Surat and metro pincodes."
+    },
+    "quality": {
+      "text": "Every piece is checked for weaving flaws and photographed in daylight before dispatch. Pure silk sarees carry the Silk Mark tag. Colour can look slightly different from the live because of studio lights."
+    },
+    "cod": {
+      "available": true,
+      "text": "Cash on delivery for Surat and metro pincodes on orders up to ₹10,000 (₹50 COD charge). Above ₹10,000 or outside metros: prepaid only (link, UPI QR or bank transfer, part payment allowed)."
+    }
+  },
+  "names": {
+    "first": [
+      "Anjali",
+      "Pooja",
+      "Sunita",
+      "Rekha",
+      "Divya",
+      "Lakshmi",
+      "Meenakshi",
+      "Shalini",
+      "Farah",
+      "Harpreet",
+      "Deepa",
+      "Ritu"
+    ],
+    "last": [
+      "Sharma",
+      "Patel",
+      "Iyer",
+      "Reddy",
+      "Nair",
+      "Gupta",
+      "Das",
+      "Khan",
+      "Kaur",
+      "Joshi",
+      "Menon",
+      "Verma"
+    ]
+  }
+}
