@@ -10,9 +10,11 @@
     "demo": "tsx src/main.ts",
     "demo:live": "DEMO_MODE=live tsx src/main.ts",
     "bench": "tsx src/bench.ts",
+    "trace": "tsx scripts/trace.ts",
     "ui": "tsx src/ui/server.ts",
     "build:web": "node web/build.mjs",
     "test": "node --import tsx --test test/*.test.ts",
+    "selftest": "tsx src/selftest.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

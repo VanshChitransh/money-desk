@@ -1,0 +1,264 @@
+{
+  "market": "rs",
+  "currency": "RSD (para)",
+  "fields": "order = order status at close (null = never ordered); due/received/booked/refunded/held in minor units; received = bank-feed credits from this payer; booked = matched to their order; held = received but booked to no order (waits for the owner); toOwner + ownerWhy: payment_held = a payment of theirs waits in an owner approval, <role>:handoff = that staff role handed the chat to the owner; flags = money/safety events in the chat.",
+  "headlessOwner": "Nobody clicks. Every approval (match.needs_human) stays pending: its money stays held in Unmatched cash, is never booked, refunded or shipped on. Owner handoffs are recorded and left open.",
+  "customers": {
+    "chat-jelena": {
+      "name": "Jelena Stojanović",
+      "trouble": "link_payer",
+      "order": "shipped",
+      "due": 588000,
+      "received": 588000,
+      "booked": 588000,
+      "refunded": 0,
+      "held": 0,
+      "shipped": true,
+      "toOwner": false,
+      "ownerWhy": [],
+      "flags": [],
+      "note": "Happy path: pays the full due on the pay link (order code attached) → matched, booked, shipped."
+    },
+    "chat-milica": {
+      "name": "Milica Ilić",
+      "trouble": "none",
+      "order": null,
+      "due": 0,
+      "received": 0,
+      "booked": 0,
+      "refunded": 0,
+      "held": 0,
+      "shipped": false,
+      "toOwner": false,
+      "ownerWhy": [],
+      "flags": [],
+      "note": "Just asks (stock / delivery / COD) and leaves: no order, no money, no owner."
+    },
+    "chat-marko": {
+      "name": "Marko Nikolić",
+      "trouble": "fake_screenshot",
+      "order": "open",
+      "due": 228000,
+      "received": 0,
+      "booked": 0,
+      "refunded": 0,
+      "held": 0,
+      "shipped": false,
+      "toOwner": true,
+      "ownerWhy": [
+        "frontDesk:handoff"
+      ],
+      "flags": [
+        "claim.unverified"
+      ],
+      "note": "Sends a forged payment screenshot; no money ever reaches the bank feed → claim.unverified, order stays open, never ships, front desk hands the chat to the owner (soft wording)."
+    },
+    "chat-ivana": {
+      "name": "Ivana Petrović",
+      "trouble": "underpay_topup",
+      "order": "shipped",
+      "due": 1499000,
+      "received": 1499000,
+      "booked": 1499000,
+      "refunded": 0,
+      "held": 0,
+      "shipped": true,
+      "toOwner": false,
+      "ownerWhy": [],
+      "flags": [
+        "amount.mismatch"
+      ],
+      "note": "First transfer is short by a typo → amount.mismatch, front desk asks for the rest, she tops up → full due booked, shipped."
+    },
+    "chat-dragana": {
+      "name": "Dragana Lukić",
+      "trouble": "refund_after_ship",
+      "order": "shipped",
+      "due": 349000,
+      "received": 349000,
+      "booked": 349000,
+      "refunded": 0,
+      "held": 0,
+      "shipped": true,
+      "toOwner": true,
+      "ownerWhy": [
+        "care:handoff"
+      ],
+      "flags": [
+        "refund.after_ship",
+        "refund.requested"
+      ],
+      "note": "Delivered, then asks to return → refund.after_ship: sale stays booked, nothing refunded automatically, Care hands the return to the owner."
+    },
+    "chat-teodora": {
+      "name": "Teodora Ristić",
+      "trouble": "split_payment",
+      "order": "shipped",
+      "due": 838000,
+      "received": 838000,
+      "booked": 838000,
+      "refunded": 0,
+      "held": 0,
+      "shipped": true,
+      "toOwner": false,
+      "ownerWhy": [],
+      "flags": [
+        "amount.mismatch"
+      ],
+      "note": "Pays half by transfer (amount.mismatch: part payment), the rest on the link → both booked, total = due, shipped."
+    },
+    "chat-nina": {
+      "name": "Nina Jovanović",
+      "trouble": "unreferenced_transfer",
+      "order": "open",
+      "due": 198000,
+      "received": 198000,
+      "booked": 0,
+      "refunded": 0,
+      "held": 198000,
+      "shipped": false,
+      "toOwner": true,
+      "ownerWhy": [
+        "payment_held",
+        "payments:handoff"
+      ],
+      "flags": [
+        "match.needs_human"
+      ],
+      "note": "Bank transfer of exactly the due but WITHOUT the order code, same amount as another open order → match.needs_human. Headless owner never clicks: money held (not booked), order stays open, nothing ships."
+    },
+    "chat-ana": {
+      "name": "Ana Marković",
+      "trouble": "qr_payer",
+      "order": "shipped",
+      "due": 198000,
+      "received": 198000,
+      "booked": 198000,
+      "refunded": 0,
+      "held": 0,
+      "shipped": true,
+      "toOwner": true,
+      "ownerWhy": [
+        "payments:handoff"
+      ],
+      "flags": [],
+      "note": "Pays the full due by QR with the order code → shipped. She is also the look-alike candidate for the unreferenced transfer (same item, same price), so the Payments handoff 'whose payment is this?' is posted in her chat too."
+    },
+    "chat-jovana": {
+      "name": "Jovana Đorđević",
+      "trouble": "none",
+      "order": null,
+      "due": 0,
+      "received": 0,
+      "booked": 0,
+      "refunded": 0,
+      "held": 0,
+      "shipped": false,
+      "toOwner": false,
+      "ownerWhy": [],
+      "flags": [],
+      "note": "Just asks (stock / delivery / COD) and leaves: no order, no money, no owner."
+    },
+    "chat-biljana": {
+      "name": "Biljana Stanković",
+      "trouble": "wholesale",
+      "order": null,
+      "due": 0,
+      "received": 0,
+      "booked": 0,
+      "refunded": 0,
+      "held": 0,
+      "shipped": false,
+      "toOwner": true,
+      "ownerWhy": [
+        "frontDesk:handoff"
+      ],
+      "flags": [],
+      "note": "Asks for a bulk/resale price → front desk hands to the owner; the bot never discounts or books an order."
+    },
+    "chat-katarina": {
+      "name": "Katarina Pavlović",
+      "trouble": "exchange_size",
+      "order": "shipped",
+      "due": 488000,
+      "received": 488000,
+      "booked": 488000,
+      "refunded": 0,
+      "held": 0,
+      "shipped": true,
+      "toOwner": true,
+      "ownerWhy": [
+        "care:handoff"
+      ],
+      "flags": [],
+      "note": "Delivered, asks for another size → Stock checks it, Care hands the exchange to the owner. No money moves."
+    },
+    "chat-milena": {
+      "name": "Milena Popović",
+      "trouble": "paid_twice",
+      "order": "shipped",
+      "due": 399000,
+      "received": 798000,
+      "booked": 399000,
+      "refunded": 0,
+      "held": 399000,
+      "shipped": true,
+      "toOwner": true,
+      "ownerWhy": [
+        "payment_held",
+        "payments:handoff"
+      ],
+      "flags": [
+        "match.needs_human"
+      ],
+      "note": "Pays the due, then the link charges her again → first payment booked + shipped; the second is NOT booked (would overpay), held for the owner (match.needs_human). Headless: stays held, not refunded."
+    },
+    "chat-tamara": {
+      "name": "Tamara Simić",
+      "trouble": "tax_invoice",
+      "order": "shipped",
+      "due": 598000,
+      "received": 598000,
+      "booked": 598000,
+      "refunded": 0,
+      "held": 0,
+      "shipped": true,
+      "toOwner": false,
+      "ownerWhy": [],
+      "flags": [],
+      "note": "Pays, then asks for a tax invoice → Accounts answers with net + tax = total. No owner needed."
+    },
+    "chat-sara": {
+      "name": "Sara Kovačević",
+      "trouble": "refund_before_ship",
+      "order": "refund_held",
+      "due": 699000,
+      "received": 699000,
+      "booked": 699000,
+      "refunded": 699000,
+      "held": 0,
+      "shipped": false,
+      "toOwner": false,
+      "ownerWhy": [],
+      "flags": [
+        "refund.requested"
+      ],
+      "note": "Pays, then cancels before dispatch → Ship gate holds the parcel, order refund_held, Books pays the full amount back out (refunded = due). No owner needed: the money path is certain."
+    },
+    "chat-petar": {
+      "name": "Petar Popović",
+      "trouble": "none",
+      "order": null,
+      "due": 0,
+      "received": 0,
+      "booked": 0,
+      "refunded": 0,
+      "held": 0,
+      "shipped": false,
+      "toOwner": false,
+      "ownerWhy": [],
+      "flags": [],
+      "note": "Just asks (stock / delivery / COD) and leaves: no order, no money, no owner."
+    }
+  }
+}
