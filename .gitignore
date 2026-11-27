@@ -1,0 +1,10 @@
+node_modules
+out/
+.env
+.vercel
+.env*
+dist/
+scratch/
+.DS_Store
+server.log
+server.pid
