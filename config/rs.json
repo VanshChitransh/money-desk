@@ -1,0 +1,13 @@
+{
+  "country": "rs",
+  "currency": "RSD",
+  "locale": "sr-RS",
+  "language": "sr",
+  "paymentMethod": "IPS QR",
+  "tax": {
+    "name": "PDV",
+    "rateBp": 2000,
+    "pricesIncludeTax": true,
+    "source": "Serbia VAT Law (Zakon o PDV) Art. 23 general rate 20%"
+  }
+}

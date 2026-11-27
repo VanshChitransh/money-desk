@@ -1,0 +1,13 @@
+{
+  "country": "in",
+  "currency": "INR",
+  "locale": "en-IN",
+  "language": "en",
+  "paymentMethod": "UPI QR",
+  "tax": {
+    "name": "GST",
+    "rateBp": 1200,
+    "pricesIncludeTax": true,
+    "source": "VERIFY: apparel GST slab depends on price band (5%/12%/18% after 2025 rate rationalisation); 12% is a placeholder"
+  }
+}
