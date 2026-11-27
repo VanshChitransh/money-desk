@@ -11,6 +11,7 @@
     "demo:live": "DEMO_MODE=live tsx src/main.ts",
     "bench": "tsx src/bench.ts",
     "trace": "tsx scripts/trace.ts",
+    "start": "tsx src/ui/server.ts",
     "ui": "tsx src/ui/server.ts",
     "build:web": "node web/build.mjs",
     "test": "node --import tsx --test test/*.test.ts",
