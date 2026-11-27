@@ -19,7 +19,8 @@ a real WhatsApp Business number through Meta's WhatsApp Business API and run it 
 
 **Concurrency, measured** (`npm run bench`: the same evening, same AI staff, prompts and tools; the only change is
 `SERIAL=1`, one model call at a time). Customers wait about **8 s** for a reply when the staff work together, about
-**2 minutes** when they take turns. Details in [How the agents run concurrently](#how-the-agents-run-concurrently).
+**2 minutes** when they take turns. Details in [How the agents run concurrently](#how-the-agents-run-concurrently);
+raw output of a fresh run in [docs/bench.md](docs/bench.md).
 
 | mode | reply wait p50 | reply wait p90 | orders paid by doors-close (180 s) | model calls in flight at once | STORY CHECK |
 |---|---|---|---|---|---|
