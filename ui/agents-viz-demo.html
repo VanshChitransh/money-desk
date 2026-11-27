@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents live — replay</title>
+<link rel="stylesheet" href="agents-viz.css">
+<style>
+  body { margin: 0; padding: 16px; background: #f4f5f7; font: 14px/1.4 Inter, -apple-system, "Segoe UI", Roboto, sans-serif; color: #252525; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 auto 12px; max-width: 960px; }
+  .bar h1 { font-size: 16px; margin: 0 auto 0 0; }
+  .bar button { font: inherit; border: 1px solid #d0d5d4; background: #fff; border-radius: 8px; padding: 5px 10px; cursor: pointer; }
+  .bar button.on { background: #12857a; color: #fff; border-color: #12857a; }
+  #t { font-family: "JetBrains Mono", ui-monospace, monospace; color: #737373; min-width: 60px; }
+  #viz { max-width: 960px; margin: 0 auto; }
+  @media (max-width: 480px) { body { padding: 8px; } }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <h1>Agents live · recorded day</h1>
+    <span id="t">0.0 s</span>
+    <button data-speed="1">1×</button><button data-speed="4" class="on">4×</button>
+    <button id="restart">Restart</button>
+  </div>
+  <div id="viz"></div>
+  <script src="agents-viz.js"></script>
+  <script>
+    // Replays ui/agents-viz-sample.json (NDJSON of UiEvents captured from /events). ?speed=1|4  ?at=<virtual ms> skips ahead.
+    const q = new URLSearchParams(location.search)
+    const viz = AgentsViz.mount(document.getElementById("viz"))
+    let events = [], speed = Number(q.get("speed") || 4), timers = []
+    // UiEvent.t is virtual ms; the UI day ran at TIME_SCALE 0.5 → real ms = t * 0.5.
+    const REAL = 0.5
+    function play(fromT = 0) {
+      timers.forEach(clearTimeout); timers = []
+      viz.reset()
+      const t0 = performance.now()
+      for (const e of events) {
+        if (e.t <= fromT || e.kind === "day.started") { viz.onEvent(e, { instant: true }); continue }
+        timers.push(setTimeout(() => viz.onEvent(e), ((e.t - fromT) * REAL) / speed))
+      }
+      const tick = () => { document.getElementById("t").textContent = ((fromT + ((performance.now() - t0) * speed) / REAL) / 1000).toFixed(1) + " s"; timers.push(setTimeout(tick, 200)) }
+      tick()
+    }
+    document.querySelectorAll("[data-speed]").forEach((b) => b.onclick = () => {
+      speed = Number(b.dataset.speed)
+      document.querySelectorAll("[data-speed]").forEach((x) => x.classList.toggle("on", x === b))
+      play()
+    })
+    document.querySelectorAll("[data-speed]").forEach((x) => x.classList.toggle("on", Number(x.dataset.speed) === speed))
+    document.getElementById("restart").onclick = () => play()
+    fetch("agents-viz-sample.json").then((r) => r.text()).then((txt) => {
+      events = txt.trim().startsWith("[") ? JSON.parse(txt) : txt.trim().split("\n").map((l) => JSON.parse(l))
+      play(Number(q.get("at") || 0))
+    })
+  </script>
+</body>
+</html>
