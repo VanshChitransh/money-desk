@@ -463,6 +463,21 @@ asked separately later (R-14, 62.3 s). The India day has the same two stories: `
 - Live mode is untested. I only had a Gemini key, and Gemini 3 is blocked by the Mozaik adapter bug above. I had no
   Claude or OpenAI key, so live mode with them has never been run.
 
+## 9. What we're building next
+
+None of this is built yet. It is the plan after the hackathon.
+
+- **A real shop on a real number.** Connect a WhatsApp Business number through Meta's WhatsApp Business API and a real
+  bank feed, so the same desk answers a real shop's chats.
+- **The delivery agent pays other agents in USDC.** Today Ravi / Jovan only answer delivery questions from the shop's
+  config. Next, he asks outside courier agents for a quote while the chat is live, picks one, and pays the courier's
+  fee in USDC. The payment goes through the same plain-code checks and is posted to the same ledger as a *Courier fees*
+  expense. The ledger keeps one currency per shop, so the USDC fee is booked in rupees / dinars at the rate on the
+  moment of payment, and that rate is saved as the source.
+- **Real screenshots.** Read the payment screenshot image itself, not structured demo data.
+- **Real LLM runs.** Test live mode with Claude, OpenAI and (once the Mozaik adapter bug is fixed) Gemini.
+- **A database.** Replace in-memory state with a database and real transactions, so the shop survives a restart.
+
 ## Owner UI API (for curl)
 
 | Route | What |
