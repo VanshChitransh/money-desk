@@ -15,6 +15,8 @@ a real WhatsApp Business number through Meta's WhatsApp Business API and run it 
 
 > A payment link handles the easy money. The desk handles everything that doesn't come through the link.
 
+**Demo video (3 min): https://youtu.be/2LwL4SWI8uA**
+
 **Live demo: https://money-desk-ai.vercel.app** — no install, no API key. The whole sale day (all AI staff, the shared notebook and the simulated bank) runs in your browser with the scripted mock model. Pick India or Serbia and Fast, press **Start live**, open any chat to watch the team work, then **＋ Try as a customer** to order and pay through the simulated checkout link (keep the desk tab open: the checkout talks to it). Decide held payments in **Approvals** and open **Summary** when the shop closes. Each visitor gets a private day; refreshing starts over. For the server version (`npm start`), clone the repo.
 
 ## 1. Problem (seen firsthand)
@@ -146,7 +148,7 @@ chat, then look at the **Team** panel on the right.
     payment / order ids behind them.
 
 The India day (Meera Sarees: ₹, UPI QR, GST) is one toggle away: the same jobs and the same kinds of trouble, with the
-Indian staff names from the table in §2. **The demo video walks through the India day**, because that is the shop
+Indian staff names from the table in §2. **The [demo video](https://youtu.be/2LwL4SWI8uA) walks through the India day**, because that is the shop
 this story comes from (Anjali pays by link, Rekha sends a fake screenshot, Priya and her team handle both).
 
 ## 5. Architecture
