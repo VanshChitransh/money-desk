@@ -1,0 +1,20 @@
+{
+  "version": "catalog@v2",
+  "shop": { "name": "Lana Moda", "tagline": "clothing for the whole family" },
+  "items": [
+    { "sku": "KURTA-BLUE",    "name": "Blue linen shirt",      "priceMinor": 499900, "category": "women",       "image": "products/KURTA-BLUE.svg",    "sizes": ["S", "M", "L", "XL"],          "description": "Long linen tunic shirt, band collar, side slits." },
+    { "sku": "SAREE-SILK",    "name": "Silk saree",            "priceMinor": 1290000, "category": "women",      "image": "products/SAREE-SILK.svg",    "sizes": ["one size"],                   "description": "Magenta silk saree with gold zari border, blouse piece included." },
+    { "sku": "DRESS-MIDI",    "name": "Midi summer dress",     "priceMinor": 549000, "category": "women",       "image": "products/DRESS-MIDI.svg",    "sizes": ["XS", "S", "M", "L"],          "description": "A-line cotton midi dress with belt, polka dot print." },
+    { "sku": "COAT-WOOL",     "name": "Camel wool coat",       "priceMinor": 1499000, "category": "women",      "image": "products/COAT-WOOL.svg",     "sizes": ["S", "M", "L"],                "description": "Double-breasted belted wool-blend coat." },
+    { "sku": "GIRL-FROCK",    "name": "Girls' party frock",    "priceMinor": 129000, "category": "girls",       "image": "products/GIRL-FROCK.svg",    "sizes": ["2-3y", "4-5y", "6-7y", "8-9y"], "description": "Pink frock, puff sleeves, collar and bow." },
+    { "sku": "GIRL-CARDIGAN", "name": "Girls' knit cardigan",  "priceMinor": 199000, "category": "girls",       "image": "products/GIRL-CARDIGAN.svg", "sizes": ["4-5y", "6-7y", "8-9y", "10-11y"], "description": "Soft knit button cardigan with pockets." },
+    { "sku": "BOY-TSHIRT",    "name": "Boys' striped T-shirt", "priceMinor": 75000,  "category": "boys",        "image": "products/BOY-TSHIRT.svg",    "sizes": ["4-5y", "6-7y", "8-9y", "10-11y"], "description": "Cotton crew-neck tee with white stripes." },
+    { "sku": "BOY-SHORTS",    "name": "Boys' cotton shorts",   "priceMinor": 99000,  "category": "boys",        "image": "products/BOY-SHORTS.svg",    "sizes": ["4-5y", "6-7y", "8-9y", "10-11y"], "description": "Drawstring cotton shorts with pockets." },
+    { "sku": "BOY-HOODIE",    "name": "Boys' hoodie",          "priceMinor": 249000, "category": "boys",        "image": "products/BOY-HOODIE.svg",    "sizes": ["6-7y", "8-9y", "10-11y", "12-13y"], "description": "Fleece hoodie with kangaroo pocket." },
+    { "sku": "MEN-CHINOS",    "name": "Men's chinos",          "priceMinor": 449000, "category": "men",         "image": "products/MEN-CHINOS.svg",    "sizes": ["30", "32", "34", "36"],       "description": "Slim-fit stretch cotton chinos, beige." },
+    { "sku": "MEN-SHIRT",     "name": "Men's oxford shirt",    "priceMinor": 399000, "category": "men",         "image": "products/MEN-SHIRT.svg",     "sizes": ["S", "M", "L", "XL"],          "description": "Light blue pinstripe oxford shirt." },
+    { "sku": "MEN-BLAZER",    "name": "Men's navy blazer",     "priceMinor": 1199000, "category": "men",        "image": "products/MEN-BLAZER.svg",    "sizes": ["48", "50", "52", "54"],       "description": "Two-button navy wool-blend blazer." },
+    { "sku": "MEN-JEANS",     "name": "Men's slim jeans",      "priceMinor": 549000, "category": "men",         "image": "products/MEN-JEANS.svg",     "sizes": ["30", "32", "34", "36"],       "description": "Mid-blue denim, contrast stitching." },
+    { "sku": "SCARF-SILK",    "name": "Silk scarf",            "priceMinor": 189000, "category": "accessories", "image": "products/SCARF-SILK.svg",    "sizes": ["one size"],                   "description": "Printed square silk scarf, 70×70 cm." }
+  ]
+}
