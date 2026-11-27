@@ -17,6 +17,15 @@ a real WhatsApp Business number through Meta's WhatsApp Business API and run it 
 
 **Demo video (3 min): https://youtu.be/2LwL4SWI8uA**
 
+**Concurrency, measured** (`npm run bench`: the same evening, same AI staff, prompts and tools; the only change is
+`SERIAL=1`, one model call at a time). Customers wait about **8 s** for a reply when the staff work together, about
+**2 minutes** when they take turns. Details in [How the agents run concurrently](#how-the-agents-run-concurrently).
+
+| mode | reply wait p50 | reply wait p90 | orders paid by doors-close (180 s) | model calls in flight at once | STORY CHECK |
+|---|---|---|---|---|---|
+| concurrent | 8.2 s | 10.3 s | 5 / 9 | 10 | 3/3 OK |
+| serial (`SERIAL=1`) | 117.9 s | 173.8 s | 0 / 9 | 1 | 3/3 OK |
+
 **Live demo: https://money-desk-ai.vercel.app** — no install, no API key. The whole sale day (all AI staff, the shared notebook and the simulated bank) runs in your browser with the scripted mock model. Pick India or Serbia and Fast, press **Start live**, open any chat to watch the team work, then **＋ Try as a customer** to order and pay through the simulated checkout link (keep the desk tab open: the checkout talks to it). Decide held payments in **Approvals** and open **Summary** when the shop closes. Each visitor gets a private day; refreshing starts over. For the server version (`npm start`), clone the repo.
 
 ## 1. Problem (seen firsthand)
