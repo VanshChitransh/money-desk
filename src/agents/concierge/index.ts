@@ -6,6 +6,7 @@ import { emit } from "../../emit.ts"
 import { conciergeName, FactCheckerInterceptor, recordFact, recordOwnerFacts, recordStaffFacts } from "../../guards/fact-checker.ts"
 import { price, ratesText } from "../../guards/price.ts"
 import { ShipGateInterceptor } from "../../guards/ship-gate.ts"
+import { StaleChaseInterceptor } from "../../guards/stale-chase.ts"
 import { modelFor } from "../../inference/models.ts"
 import { chain } from "../../intercept.ts"
 import { format, sub, zero } from "../../money.ts"
@@ -190,7 +191,7 @@ export function makeConcierge(chatId: ChatId): Agent {
     try {
       const context = agent.getMemory().getContext()
       if (context.getItems().length === 0) context.addContextItem(DeveloperMessageItem.create(agent.getDeveloperMessage()))
-      runLoop(agent.getId(), message, { model: modelFor("concierge"), context, tools: agent.getTools() }, chain(new FactCheckerInterceptor(chatId), new ShipGateInterceptor()))
+      runLoop(agent.getId(), message, { model: modelFor("concierge"), context, tools: agent.getTools() }, chain(new StaleChaseInterceptor(chatId), new FactCheckerInterceptor(chatId), new ShipGateInterceptor()))
     } catch (e) {
       console.error(`[${conciergeName(chatId)}] runLoop failed:`, e)
       busy = false

@@ -242,7 +242,7 @@ export type EventPayloads = {
   "order.paid": { orderId: OrderId; chatId: ChatId }
   "order.shipped": { orderId: OrderId; chatId: ChatId }
   "refund.requested": { orderId: OrderId; chatId: ChatId }
-  "guard.vetoed": { guard: "fact_checker" | "ship_gate"; reason: string; chatId?: ChatId; orderId?: OrderId; draft?: string /* blocked reply text */; bad?: string[] /* numbers not in facts */ }
+  "guard.vetoed": { guard: "fact_checker" | "ship_gate" | "stale_chase"; reason: string; chatId?: ChatId; orderId?: OrderId; draft?: string /* blocked reply text */; bad?: string[] /* numbers not in facts */ }
   "day.closed": Record<string, never>
   /** orderId = the order the owner picked (null = rejected / kept aside). chatIds = every chat that was a candidate. */
   "owner.decided": { approvalId: ApprovalId; paymentId: PaymentId; orderId: OrderId | null; chatIds: ChatId[] }

@@ -252,6 +252,10 @@ function onDomain(e) {
         narrate(`Dispatch check held ${first(nameOfChat(chatId))}'s parcel: ${/refund/i.test(p.reason) ? "a refund was requested" : "the payment isn't confirmed yet"}`, chatId, "warn")
         return void note(chatId, t, "🔒", /refund/i.test(p.reason) ? "Parcel held: the customer asked for a refund" : "Parcel held until the payment is confirmed", "warn", [`Dispatch check (ship gate): ${p.reason}`])
       }
+      if (p.guard === "stale_chase") {
+        narrate(`${ASSISTANT}'s draft to ${first(nameOfChat(chatId))} asked for money that already arrived · stopped, the customer never saw it`, chatId, "bad")
+        return void push(chatId, { kind: "blocked", t, draft: p.draft ?? "(draft text not available)", why: "Stale: money already arrived.", det: [`Stale chase check: ${p.reason}`] })
+      }
       const o = S.orders.filter((x) => x.chatId === chatId).at(-1)
       const cur = S.info?.currency ?? ""
       const said = (p.bad ?? []).map((n) => `${n} ${cur}`).join(", ")
