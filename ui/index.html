@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Money Desk · WhatsApp Business</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="p3.css" />
+  <link rel="stylesheet" href="agents-viz.css" />
+  <link rel="stylesheet" href="r2.css" />
+</head>
+<body>
+  <!-- Reused icons (lucide paths, same set wabby/pixel imports). -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-ticks" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">LM</div>
+      <div class="brand-txt">
+        <div class="biz" id="biz">Money Desk</div>
+        <div class="sub" id="daystate">WhatsApp Business · shop closed</div>
+      </div>
+      <span class="demo-badge" title="Customers, lives, payments and bank are simulated. No real money.">Demo<span class="hide-sm"> · simulated</span></span>
+    </div>
+    <div class="clock" title="Shop clock (simulated: the evening after the 8 PM live, 20:00–00:00)">
+      <div class="clock-row"><span id="clock">20:00</span><span class="clock-end" id="clockEnd">opens 20:00</span></div>
+      <div class="bar"><div id="progress"></div></div>
+    </div>
+    <div class="actions">
+      <div class="seg" role="group" aria-label="Market" title="Switching restarts the evening in that market">
+        <button data-market="in" class="on">India</button>
+        <button data-market="rs">Serbia</button>
+      </div>
+      <div class="seg" role="group" aria-label="Simulation speed">
+        <button data-speed="normal" class="on" title="About 3½ minutes per sale day: one customer at a time">Normal</button>
+        <button data-speed="fast" title="About 1 minute per sale day">Fast</button>
+      </div>
+      <button id="start" class="btn-brand">Start live</button>
+      <button id="stopBtn" class="btn-ghost hidden" title="Stop the live: no new customers or messages until you resume. You can still reply and approve.">⏹ Stop live</button>
+      <span id="live" class="live hidden" title="Shop open"><i></i><span class="lv-shop">Shop </span>open</span>
+      <button id="needsPill" class="needs-pill hidden" title="Chats that need you: show them">0 need you</button>
+      <button id="summaryBtn" class="btn-ghost">Summary</button>
+      <button id="panelBtn" class="btn-ghost" aria-pressed="true">Team<span class="hide-sm"> &amp; approvals</span> <span id="apprBadge" class="badge hidden">0</span></button>
+      <button id="helpBtn" class="help-btn" title="What is this demo?" aria-label="Open the intro">?</button>
+    </div>
+  </header>
+  <button id="narr" class="narr hidden" title="Open this chat"><span class="nx" id="narrText"></span><span class="nt" id="narrTime"></span><span class="go">Open chat →</span></button>
+
+  <main class="app" id="app">
+    <aside class="list">
+      <div class="list-head">
+        <span>Chats</span>
+        <button id="playBtn" class="chip-btn" title="Open a chat as a customer and test the desk">＋ Try as a customer</button>
+      </div>
+      <div class="filters" id="filters" role="tablist" aria-label="Filter chats"></div>
+      <div id="chats" class="chats"><div class="empty">No chats yet.<br />Press <b>Start live</b> to open the shop.</div></div>
+    </aside>
+
+    <section class="thread" id="thread">
+      <div class="thread-head">
+        <button class="back" id="back" aria-label="Back to chats"><svg class="ic"><use href="#i-chev"/></svg></button>
+        <div class="avatar md" id="tAvatar"></div>
+        <div class="who">
+          <div class="name" id="tName">Your shop</div>
+          <div class="src-line" id="tSrc"></div>
+          <div class="tsub" id="tSub">Pick a chat on the left</div>
+        </div>
+        <span class="status" id="tStatus"></span>
+      </div>
+      <div class="messages" id="messages">
+        <div class="placeholder">
+          <div class="ph-title">Your shop's WhatsApp, answered by your AI team</div>
+          <p>Customers message from your live. Your AI staff answer stock, delivery and payment questions, each with one job. Payments are checked against your bank by code before anything ships.</p>
+          <p>Open a chat to follow one customer; the <b>Team</b> panel shows who is working on it. When a payment can't be proven, it waits for you in <b>Approvals</b>.</p>
+        </div>
+      </div>
+      <form class="owner-bar hidden" id="ownerBar">
+        <div class="ob-input"><svg class="ic" id="obBot"><use href="#i-bot"/></svg><span id="obAi"><b>Front desk (AI)</b> is replying for you · you'll be asked in Approvals if a decision is needed</span>
+          <input id="obText" class="hidden" autocomplete="off" maxlength="1000" placeholder="Handed to you · reply to the customer yourself" aria-label="Reply to the customer as the owner"></div>
+        <button class="ob-done hidden" type="button" id="obDone" title="Clears this chat from Needs you">✓ Mark as handled</button>
+        <button class="ob-send" disabled aria-label="Send"><svg class="ic"><use href="#i-send"/></svg></button>
+      </form>
+      <div class="composer hidden" id="composer">
+        <div class="c-label c-top"><span>You are a customer who saw the live. Tap an item, then send a screenshot of it or order it:</span><button class="link-btn" id="pickToggle" aria-controls="items" aria-expanded="true">Hide items ▴</button></div>
+        <div class="tiles-wrap" id="items"></div>
+        <div class="pick-acts"><span class="pk" id="pickName">No item picked</span>
+          <button class="act" id="sendPhoto" disabled>📷 Send a live screenshot of it</button>
+          <span class="pick-opts" id="pickOpts"></span>
+          <button class="act good" id="orderPick" disabled>Order this item</button></div>
+        <div class="row">
+          <button class="qr" data-text="Hi! What do you sell?">Hi! What do you sell?</button>
+          <button class="qr" data-text="Is it in stock? Which colours do you have?" data-about="Is the {item} in stock? Which colours do you have?">In stock? Colours?</button>
+          <button class="qr" data-text="Delivery to my city? How many days?">Delivery to my city?</button>
+          <button class="qr" data-text="Is cash on delivery (COD) available?">COD available?</button>
+          <button class="qr" data-text="What is your return policy?">Returns?</button>
+          <button class="qr" data-text="I paid, did you get my payment?">Did you get my payment?</button>
+        </div>
+        <form class="g-form" id="guestForm"><input id="guestText" autocomplete="off" maxlength="200" aria-label="Message as the customer" placeholder="Type as the customer"><button class="act primary" aria-label="Send as the customer">Send</button></form>
+        <div class="c-label">Then pay. The link and QR carry your order number; a plain bank transfer only has what you type:</div>
+        <div class="row pay">
+          <button class="act primary" data-act="pay_link">🔒 Pay with the link</button>
+          <button class="act warn" data-act="underpay">Bank transfer, ~10% too little</button>
+          <button class="act bad" data-act="fake_shot">Send a fake screenshot</button>
+          <button class="act" data-act="refund">Ask for a refund</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel" id="panel">
+      <div class="tabs" role="tablist">
+        <button data-tab="team" class="on">Team</button>
+        <button data-tab="approvals">Approvals <span id="apprCount" class="badge hidden">0</span></button>
+        <button class="btn-x panel-x" id="panelClose" aria-label="Close panel">✕</button>
+      </div>
+      <div class="tab" id="tab-team">
+        <div id="teamView"></div>
+        <div id="netView" class="hidden">
+          <p class="lanes-note"><button class="link-btn" data-r2="team">← Back to team</button> Live, across all chats: every agent, what it is doing, and who checks whom. <button id="showLog" class="link-btn">Show log</button></p>
+          <div id="agentsViz" class="agents-viz"></div>
+          <div id="lanes" class="lanes hidden"></div>
+        </div>
+      </div>
+      <div class="tab hidden" id="tab-approvals">
+        <div id="approvals"></div>
+        <div class="decisions" id="decisions"></div>
+      </div>
+    </aside>
+  </main>
+  <div class="backdrop" id="panelBackdrop" aria-hidden="true"></div>
+
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="sumTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 id="sumTitle">End of day</h2>
+        <button class="btn-x" id="closeModal" aria-label="Close">✕</button>
+      </div>
+      <div id="summary"></div>
+      <footer class="disclaimer">Simulated data. Not financial advice.</footer>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <footer class="foot">Simulated shop and bank data · Money Desk · Not financial advice.</footer>
+  <script src="agents-viz.js"></script>
+  <script src="app.js"></script>
+  <script src="r2.js"></script>
+</body>
+</html>
